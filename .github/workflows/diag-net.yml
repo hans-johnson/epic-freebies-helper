@@ -1,5 +1,8 @@
 name: diag-net
-on: workflow_dispatch:
+
+on:
+  workflow_dispatch:
+
 jobs:
   d:
     runs-on: ubuntu-24.04
@@ -7,13 +10,7 @@ jobs:
       - name: probe
         run: |
           echo "runner public ip: $(curl -s -m 15 https://api.ipify.org)"
-          for u in \
-            https://example.com \
-            https://store.steampowered.com \
-            https://store.epicgames.com/en-US/free-games \
-            https://www.epicgames.com \
-            https://www.epicgames.com/id/login \
-            https://accounts.epicgames.com/id/api/redirect ; do
+          for u in https://example.com https://store.steampowered.com https://store.epicgames.com/en-US/free-games https://www.epicgames.com/id/login https://accounts.epicgames.com/id/api/redirect ; do
             code=$(curl -s -o /dev/null -w "%{http_code}" -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "$u")
             echo "HTTP ${code}  ${u}"
           done
